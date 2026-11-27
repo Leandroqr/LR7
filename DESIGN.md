@@ -345,8 +345,23 @@ Envío, cambios y pago con datos reales del CMS (nunca inventados), en body smal
   - Tiempo: una barra de progreso de 7 s por diapositiva. El avance lo dispara el final de esa barra, sin temporizadores.
   - Controles: botón de pausa (WCAG 2.2.2), pausa con el ratón encima o con el foco, flechas, indicadores numerados, teclado y deslizar en móvil (`touch-action: pan-y`).
   - Con movimiento reducido no avanza solo.
-- **Busca por equipo,** justo debajo del hero: los equipos reales del catálogo (campo `team`), cada uno con la foto de una de sus camisetas y enlace a `/buscar?q=`. Sin escudos, porque son marcas de terceros.
 - La foto del hero (estadio de noche, aficionado de espaldas) no se repite en "Elige tu línea".
+
+### Orden obligatorio de las secciones (regla del dueño, 2026-11-27)
+
+No se reordena, intercambia ni añade una sección sin justificación comercial y sin presentar antes la propuesta. Cada sección conecta con la siguiente:
+
+1. **Descubrir LR7:** hero en carrusel (fondo noche).
+2. **Categorías:** "Elige tu línea", con una tarjeta por línea con productos. En escritorio las fotos van en 3:2 para que los productos queden cerca; en móvil, carril deslizable.
+3. **Productos y precios:** "Destacados", con filtros (Todo, Nuevas, Clubes, Selecciones, Retro), hasta 8 camisetas y un botón que sigue al filtro.
+   - **Busca por equipo** va dentro, encima de la parrilla: píldoras de 44 px con la foto de una camiseta del equipo, el nombre y cuántas hay. Enlazan a `/buscar?q=`. Sin escudos, porque son marcas de terceros.
+4. **Personalización:** "Hazla tuya", sobre noche. Nombre y número con etiqueta visible, saneados con `lib/dorsal.ts`.
+   - La espalda (`DorsalJersey`, paleta blanca) se dibuja al escribir. En móvil va entre el texto y los campos.
+   - El precio sale de `CUSTOM_PRICE`.
+   - El botón lleva a `/personaliza` con lo escrito y debajo va el aviso de cambios.
+5. **Confianza:** envíos, cambios y tallas. La personalización no se repite aquí.
+6. **Última invitación a comprar:** "¿Ya elegiste la tuya?", sobre gris 50, con las líneas reales y el botón "VER LA TIENDA". Sin cifras ni promociones.
+7. **Pie:** franja de atención y pie (los pone el layout).
 
 ## Páginas secundarias y pie (UX8, 2026-11-24)
 

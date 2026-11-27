@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { TrackItemList } from "@/components/analytics/track-item-list";
+import { HomeTeamChips, type CatalogTeam } from "@/components/pages/home-teams";
 import { ProductCard } from "@/components/product/product-card";
 import { toAnalyticsItem } from "@/lib/analytics";
 import { FEATURED_GRID_LIMIT, rankFeatured } from "@/lib/home-featured";
@@ -20,10 +21,11 @@ const FILTERS: ReadonlyArray<{ id: FilterId; label: string; href: string; cta: s
 ];
 
 /**
- * Destacados, justo debajo del hero: la tienda en la primera pantalla, con filtros rápidos que no
- * salen del inicio. Solo camisetas de fútbol reales del catálogo; un filtro sin productos no se muestra.
+ * Destacados (paso 3 del recorrido de la home, tras las categorías): productos y precios, con filtros
+ * rápidos que no salen del inicio y la fila de equipos encima de la parrilla. Solo camisetas de fútbol
+ * reales del catálogo; un filtro sin productos no se muestra.
  */
-export function HomeFeaturedGrid({ products }: Readonly<{ products: Product[] }>) {
+export function HomeFeaturedGrid({ products, teams = [] }: Readonly<{ products: Product[]; teams?: readonly CatalogTeam[] }>) {
   const football = rankFeatured(products.filter((product) => product.brand === "FUTBOL"));
   const filters = FILTERS.filter((filter) => filter.id === "all" || football.some(filter.matches));
   const [filterId, setFilterId] = useState<FilterId>("all");
@@ -52,6 +54,7 @@ export function HomeFeaturedGrid({ products }: Readonly<{ products: Product[] }>
           </div>
         ) : null}
       </div>
+      <HomeTeamChips teams={teams} />
       <ul className="product-grid home-featured-grid" aria-live="polite">
         {visible.map((product, index) => (
           <li key={product.id}>

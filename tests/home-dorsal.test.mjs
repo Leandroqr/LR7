@@ -30,12 +30,30 @@ test("personalize link carries only non-empty, sanitized values", () => {
   assert.equal(personalizeHref("x", "", "retro-82"), "/personaliza?producto=retro-82&nombre=X");
 });
 
-test("featured grid sits right below the hero, then search by team (real catalog teams, without crests)", async () => {
-  assert.match(home, /<HomeHero[^>]*\/>\s*\{\/\*[^*]*\*\/\}\s*<HomeFeaturedGrid products=\{products\} \/>\s*<HomeTeams products=\{products\} \/>/);
-  assert.doesNotMatch(home, /HeroCarousel|BenefitsStrip|NewDropSection|HomeDorsal/);
+test("home follows the mandatory journey: hero, categories, products, personalization, trust, closing", async () => {
+  const order = ["<HomeHero ", "<LinesSection ", "<HomeFeaturedGrid ", "<HomePersonalize ", "<TrustRow ", "<ClosingSection "];
+  const positions = order.map((tag) => home.indexOf(tag, home.indexOf("export function HomePage")));
+  for (const [index, position] of positions.entries()) assert.ok(position > 0, `${order[index]} rendered`);
+  assert.deepEqual([...positions].sort((a, b) => a - b), positions);
+  // Busca por equipo va dentro de Destacados, no como sección aparte.
+  assert.match(home, /<HomeFeaturedGrid products=\{products\} teams=\{getCatalogTeams\(products\)\} \/>/);
+  assert.match(readFileSync("components/pages/home-featured-grid.tsx", "utf8"), /<HomeTeamChips teams=\{teams\} \/>\s*<ul className="product-grid home-featured-grid"/);
+  assert.doesNotMatch(home, /HeroCarousel|BenefitsStrip|NewDropSection|HomeDorsal|TrainingSection/);
   assert.match(teams, /href=\{`\/buscar\?q=\$\{encodeURIComponent\(team\.name\)\}`\}/);
   assert.match(teams, /if \(product\.brand !== "FUTBOL"\) continue;/);
   assert.doesNotMatch(teams, /escudo\.|crest|logo\.(png|svg)/i);
+});
+
+test("home personalization previews the back live, with the real price and the shared sanitizers", () => {
+  const section = readFileSync("components/pages/home-personalize.tsx", "utf8");
+  assert.match(home, /<HomePersonalize customPrice=\{CUSTOM_PRICE\} \/>/);
+  assert.match(section, /formatCurrency\(customPrice\)/);
+  assert.doesNotMatch(section, /15\.?000/);
+  assert.match(section, /sanitizeDorsalName\(event\.target\.value\)/);
+  assert.match(section, /sanitizeDorsalNumber\(event\.target\.value\)/);
+  assert.match(section, /href=\{personalizeHref\(name, number\)\}/);
+  assert.match(section, /<label htmlFor=\{nameId\}>/);
+  assert.match(section, /<label htmlFor=\{numberId\}>/);
 });
 
 test("/personaliza reads nombre and numero through the shared sanitizers", () => {
