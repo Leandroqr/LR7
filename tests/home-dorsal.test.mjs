@@ -37,7 +37,10 @@ test("home follows the mandatory journey: hero, categories, products, personaliz
   assert.deepEqual([...positions].sort((a, b) => a - b), positions);
   // Busca por equipo va dentro de Destacados, no como sección aparte.
   assert.match(home, /<HomeFeaturedGrid products=\{products\} teams=\{getCatalogTeams\(products\)\} \/>/);
-  assert.match(readFileSync("components/pages/home-featured-grid.tsx", "utf8"), /<HomeTeamChips teams=\{teams\} \/>\s*<ul className="product-grid home-featured-grid"/);
+  const grid = readFileSync("components/pages/home-featured-grid.tsx", "utf8");
+  assert.match(grid, /<HomeTeamChips teams=\{teams\} \/>\s*<ul className="product-grid home-featured-grid"/);
+  // Destacados ya no está en la primera pantalla: sus fotos no se cargan antes de tiempo.
+  assert.doesNotMatch(grid, /"eager"/);
   assert.doesNotMatch(home, /HeroCarousel|BenefitsStrip|NewDropSection|HomeDorsal|TrainingSection/);
   assert.match(teams, /href=\{`\/buscar\?q=\$\{encodeURIComponent\(team\.name\)\}`\}/);
   assert.match(teams, /if \(product\.brand !== "FUTBOL"\) continue;/);

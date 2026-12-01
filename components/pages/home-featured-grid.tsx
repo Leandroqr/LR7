@@ -56,9 +56,10 @@ export function HomeFeaturedGrid({ products, teams = [] }: Readonly<{ products: 
       </div>
       <HomeTeamChips teams={teams} />
       <ul className="product-grid home-featured-grid" aria-live="polite">
-        {visible.map((product, index) => (
+        {/* Carga diferida: Destacados va tras el hero y las categorías, lejos de la primera pantalla en móvil. */}
+        {visible.map((product) => (
           <li key={product.id}>
-            <ProductCard product={product} imageLoading={index < 4 ? "eager" : "lazy"} />
+            <ProductCard product={product} />
           </li>
         ))}
       </ul>
