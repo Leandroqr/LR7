@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { isLineActive } from "@/lib/store-scope";
 import { CatalogPage } from "@/components/pages/catalog-page";
 import { getPublicProducts } from "@/lib/catalog";
-import { SITE_CONFIG } from "@/lib/site";
+import { SITE_CONFIG, SITE_OG_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Training - Ropa Deportiva de Alto Rendimiento",
@@ -18,6 +18,7 @@ export const metadata: Metadata = {
       "Descubre ropa deportiva para entrenamientos, gimnasio y actividad física. Camisetas, pantalonetas, buzos y conjuntos de training diseñados para maximizar tu rendimiento.",
     url: "/training",
     type: "website",
+    images: [SITE_OG_IMAGE],
   },
 };
 

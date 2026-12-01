@@ -18,9 +18,25 @@ if (supabaseUrl) {
   });
 }
 
+/**
+ * Cabeceras de seguridad para todas las rutas. Vercel ya añade HSTS. No se fija una CSP completa porque
+ * el widget de Wompi y Google Analytics cargan scripts e iframes externos; solo se limita quién puede
+ * meter la tienda en un iframe (frame-ancestors), que no afecta a lo que la tienda carga.
+ */
+const SECURITY_HEADERS = [
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+] as const;
+
 const nextConfig: NextConfig = {
   env: {
     LR7_SITE_URL: resolveSiteUrl(process.env),
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: [...SECURITY_HEADERS] }];
   },
   images: {
     remotePatterns,

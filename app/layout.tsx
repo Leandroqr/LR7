@@ -7,7 +7,7 @@ import { getPublicNavigation } from "@/lib/content";
 import { getPublishedLegalPages } from "@/lib/legal";
 import { CATEGORIES, getProductsByCategorySlug } from "@/lib/products";
 import { isPublicHrefEnabled } from "@/lib/store-scope";
-import { SITE_CONFIG } from "@/lib/site";
+import { SITE_CONFIG, SITE_OG_IMAGE } from "@/lib/site";
 import "@/app/styles.css";
 
 // UX9: solo los pesos que se pintan de verdad (medido en las 20 rutas públicas a 390 y 1280 px). Barlow
@@ -44,20 +44,13 @@ export const metadata: Metadata = {
     title: `${SITE_CONFIG.name} — Camisetas de fútbol en Colombia`,
     description: SITE_CONFIG.description,
     siteName: SITE_CONFIG.name,
-    images: [
-      {
-        url: "/icon.svg",
-        width: 512,
-        height: 512,
-        alt: `${SITE_CONFIG.name} logo`,
-      },
-    ],
+    images: [SITE_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_CONFIG.name} — Camisetas de fútbol en Colombia`,
     description: SITE_CONFIG.description,
-    images: ["/icon.svg"],
+    images: [SITE_OG_IMAGE],
   },
   robots: {
     index: true,

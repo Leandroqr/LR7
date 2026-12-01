@@ -5,6 +5,18 @@ import { LOCAL_SITE_URL } from "./site-url";
 const siteUrl = process.env.LR7_SITE_URL || LOCAL_SITE_URL;
 const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") ?? "";
 
+/**
+ * Imagen para compartir enlaces (WhatsApp, Facebook, Instagram, X): PNG de 1200×630, porque esas redes no
+ * muestran SVG. Se repite en cada página que define su propio openGraph, ya que Next no hereda las imágenes
+ * del layout cuando una página sobrescribe openGraph. Fichas y categorías usan la foto de su producto.
+ */
+export const SITE_OG_IMAGE = {
+  url: "/og-lr7.png",
+  width: 1200,
+  height: 630,
+  alt: "LR7: camisetas de fútbol de diseño propio, con tu nombre y tu número en la espalda",
+} as const;
+
 export const SITE_CONFIG = {
   name: "LR7",
   legalName: "LR7",

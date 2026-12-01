@@ -5,7 +5,7 @@ import { getStockedPersonalizationSkus } from "@/lib/catalog/personalization-sto
 import { sanitizeDorsalName, sanitizeDorsalNumber } from "@/lib/dorsal";
 import { PRODUCTS } from "@/lib/products";
 import { filterActiveProducts } from "@/lib/store-scope";
-import { SITE_CONFIG } from "@/lib/site";
+import { SITE_CONFIG, SITE_OG_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Personaliza tu camiseta de fútbol",
@@ -17,11 +17,13 @@ export const metadata: Metadata = {
     description: "Elige tu camiseta, talla, nombre y número en el Custom Studio de LR7.",
     url: "/personaliza",
     type: "website",
+    images: [SITE_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: `Personaliza tu camiseta de fútbol | ${SITE_CONFIG.name}`,
     description: "Diseña y revisa tu camiseta personalizada antes de añadirla al carrito.",
+    images: [SITE_OG_IMAGE],
   },
 };
 

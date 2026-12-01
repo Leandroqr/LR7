@@ -3,7 +3,7 @@ import { HomePage } from "@/components/pages/home-page";
 import { getPublicProducts } from "@/lib/catalog";
 import { getHomeContent } from "@/lib/content";
 import { serializeJsonLd } from "@/lib/seo";
-import { SITE_CONFIG } from "@/lib/site";
+import { SITE_CONFIG, SITE_OG_IMAGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
@@ -18,11 +18,13 @@ export const metadata: Metadata = {
     description: SITE_CONFIG.description,
     url: "/",
     type: "website",
+    images: [SITE_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_CONFIG.name} — Camisetas de fútbol en Colombia`,
     description: SITE_CONFIG.description,
+    images: [SITE_OG_IMAGE],
   },
 };
 
