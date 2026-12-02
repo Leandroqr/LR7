@@ -37,7 +37,7 @@ export default async function Page() {
     "@type": "Organization",
     name: SITE_CONFIG.legalName,
     url: SITE_CONFIG.baseUrl,
-    logo: `${SITE_CONFIG.baseUrl}/icon.svg`,
+    logo: `${SITE_CONFIG.baseUrl}/icon.png`,
     ...(SITE_CONFIG.whatsappNumber
       ? { sameAs: [`https://wa.me/${SITE_CONFIG.whatsappNumber}`] }
       : {}),

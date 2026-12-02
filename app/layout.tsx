@@ -56,11 +56,7 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  icons: {
-    icon: "/icon.svg",
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
-  },
+  // Iconos por convención de archivos de Next: app/favicon.ico, app/icon.png (512 px) y app/apple-icon.png (180 px).
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

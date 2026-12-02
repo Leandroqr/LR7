@@ -33,6 +33,18 @@ test("favicon.ico exists with 16, 32 and 48 px images", () => {
   assert.ok(statSync("app/favicon.ico").size < 20_000);
 });
 
+test("icons match the LR7 logo: PNG 512 for browsers and Google, 180 for iPhone, no leftover SVG", () => {
+  for (const [path, size] of [["app/icon.png", 512], ["app/apple-icon.png", 180]]) {
+    const png = readFileSync(path);
+    assert.equal(png.subarray(1, 4).toString(), "PNG", path);
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [size, size], path);
+    assert.equal(png[25], 6, `${path} en RGBA`);
+  }
+  assert.throws(() => statSync("app/icon.svg"));
+  assert.doesNotMatch(read("app/layout.tsx"), /icon\.svg|icons: \{/);
+  assert.match(read("app/page.tsx"), /logo: `\$\{SITE_CONFIG\.baseUrl\}\/icon\.png`/);
+});
+
 test("security headers apply to every route without a full CSP that would block Wompi or Analytics", () => {
   const config = read("next.config.ts");
   assert.match(config, /source: "\/:path\*", headers: \[\.\.\.SECURITY_HEADERS\]/);
