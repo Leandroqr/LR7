@@ -24,6 +24,12 @@ test("favicon.ico exists with 16, 32 and 48 px images", () => {
   const ico = readFileSync("app/favicon.ico");
   assert.deepEqual([ico.readUInt16LE(0), ico.readUInt16LE(2), ico.readUInt16LE(4)], [0, 1, 3]);
   assert.deepEqual([0, 1, 2].map((index) => ico[6 + index * 16]), [16, 32, 48]);
+  // Turbopack (el build de Vercel) solo acepta PNG RGBA dentro del .ico: tipo de color 6 en el IHDR.
+  for (const index of [0, 1, 2]) {
+    const offset = ico.readUInt32LE(6 + index * 16 + 12);
+    assert.equal(ico.subarray(offset + 1, offset + 4).toString(), "PNG");
+    assert.equal(ico[offset + 25], 6, `icono ${index} en RGBA`);
+  }
   assert.ok(statSync("app/favicon.ico").size < 20_000);
 });
 
