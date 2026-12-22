@@ -8,6 +8,7 @@ import { getPublishedLegalPages } from "@/lib/legal";
 import { CATEGORIES, getProductsByCategorySlug } from "@/lib/products";
 import { isPublicHrefEnabled } from "@/lib/store-scope";
 import { SITE_CONFIG, SITE_OG_IMAGE } from "@/lib/site";
+import { parseGoogleSiteVerification } from "@/lib/site-verification";
 import "@/app/styles.css";
 
 // UX9: solo los pesos que se pintan de verdad (medido en las 20 rutas públicas a 390 y 1280 px). Barlow
@@ -26,6 +27,9 @@ const bodyFont = Barlow({
   variable: "--font-body",
   preload: false,
 });
+
+// Variable solo de servidor; se lee al compilar, así que tras cambiarla en Vercel hay que volver a desplegar.
+const googleSiteVerification = parseGoogleSiteVerification(process.env.GOOGLE_SITE_VERIFICATION);
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.baseUrl),
@@ -57,6 +61,8 @@ export const metadata: Metadata = {
     follow: true,
   },
   // Iconos por convención de archivos de Next: app/favicon.ico, app/icon.png (512 px) y app/apple-icon.png (180 px).
+  // Search Console: la etiqueta solo se publica si GOOGLE_SITE_VERIFICATION tiene un código válido.
+  ...(googleSiteVerification ? { verification: { google: googleSiteVerification } } : {}),
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
